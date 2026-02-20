@@ -1,0 +1,22 @@
+name: Notify package repository
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send webhook to package repository
+        run: |
+          PAYLOAD="{\"repo\":\"netlinux-ai/chromium-browser\",\"tag\":\"${{ github.event.release.tag_name }}\"}"
+          SIGNATURE=$(echo -n "$PAYLOAD" \
+            | openssl dgst -sha256 -hmac "${{ secrets.WEBHOOK_SECRET }}" -binary \
+            | xxd -p -c 256)
+          curl -sf -X POST \
+            -H "Content-Type: application/json" \
+            -H "X-Webhook-Signature: sha256=${SIGNATURE}" \
+            -d "$PAYLOAD" \
+            https://packages.netlinux.co.uk/webhook/update-repo

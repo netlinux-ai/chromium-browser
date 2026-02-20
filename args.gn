@@ -1,0 +1,34 @@
+# Chromium build configuration for Xubuntu desktop
+# Version 131.0.6778.264
+
+# Release build for daily use
+is_debug = false
+is_component_build = false
+
+# Use Chromium branding (not Google Chrome) — allows full modification
+is_chrome_branded = false
+is_official_build = false
+
+# Disable Google API keys (not available for custom builds)
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+
+# Linux / GTK desktop settings
+use_sysroot = true
+use_gio = true
+use_glib = true
+use_gtk = true
+use_cups = true
+
+# Codec support — enable everything for full media playback
+ffmpeg_branding = "ChromeOS"
+proprietary_codecs = true
+
+# Performance: optimized for 8 cores / 16GB RAM
+symbol_level = 0
+blink_symbol_level = 0
+
+# Disable unnecessary targets to speed up build
+enable_nacl = false
+enable_widevine = true
